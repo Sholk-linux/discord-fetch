@@ -29,6 +29,15 @@ Like `fastfetch`, but for your Discord status. Lightweight, fast, and fully cust
    ./target/release/discord-fetch
    ```
 
+#### Installation with Nix (Flakes)
+```bash
+# Install from the local clone
+nix profile install .
+
+# Or run without installing
+nix run .
+```
+
 ###  How to get App ID and upload Logos
 1. Go to the [Discord Developer Portal](https://discord.com/developers/applications) and click **New Application**. The name you choose will be displayed as `Playing to <Name>`.
 2. Copy the **Application ID** (Client ID) from the *General Information* tab and paste it into your `config.toml`.
@@ -60,6 +69,15 @@ For a complete breakdown of all config options, parameters, and manual overrides
    ```bash
    ./target/release/discord-fetch
    ```
+
+#### Установка через Nix (Flakes)
+```bash
+# Установить из локального клона
+nix profile install .
+
+# Или запустить без установки
+nix run .
+```
 
 ###  Как получить App ID и загрузить логотипы
 1. Перейдите на [Discord Developer Portal](https://discord.com/developers/applications) и нажмите **New Application**. Имя приложения — это то, что будет написано после слов *«Играет в...»*.

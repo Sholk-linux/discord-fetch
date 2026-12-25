@@ -1,6 +1,6 @@
 use whoami::{distro, desktop_env, platform};
 use discord_presence::Client;
-use std::{fs, thread, time::Duration};
+use std::fs;
 use serde::Deserialize;
 use clap::Parser;
 
@@ -102,18 +102,11 @@ fn main() {
 
     let mut drpc = Client::new(config.app_id);
 
-    drpc.on_ready(|_| println!("Discord is ready")).persist();
-
-    drpc.start();
-    
-    ctrlc::set_handler(move || {
-        println!("\n[discord-fetch] Exiting the program... Bye!");
-        std::process::exit(0);
-    })
-    .expect("Error setting Ctrl+C handler");
-
-    loop{
-        let _ = drpc.set_activity(|act| {
+    let client = drpc.clone();
+    drpc.on_ready(move |_ctx| {
+        println!("Discord is ready");
+        let mut client = client.clone();
+        if let Err(e) = client.set_activity(|act| {
             act
                 .details(&platform)
                 .state(&full_detail)
@@ -122,7 +115,22 @@ fn main() {
                         .large_image(&large_image)
                         .large_text(&large_text)
                 })
-        });
-        thread::sleep(Duration::from_secs(15));
+        }) {
+            eprintln!("Failed to set activity: {e}");
+        }
+    })
+    .persist();
+
+    drpc.start();
+
+    ctrlc::set_handler(move || {
+        println!("\n[discord-fetch] Exiting the program... Bye!");
+        std::process::exit(0);
+    })
+    .expect("Error setting Ctrl+C handler");
+
+    if let Err(e) = drpc.block_on() {
+        eprintln!("Client error: {e}");
+        std::process::exit(1);
     }
 }

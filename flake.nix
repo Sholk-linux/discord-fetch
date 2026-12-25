@@ -39,6 +39,11 @@
         discord-fetch = mkDiscordFetch final;
       };
 
+      homeModules = {
+        default = ./nix/home-manager.nix;
+        discord-fetch = ./nix/home-manager.nix;
+      };
+
       apps = nixpkgs.lib.genAttrs systems (system: {
         default = {
           type = "app";

@@ -38,6 +38,24 @@ nix profile install .
 nix run .
 ```
 
+#### Declarative Home Manager configuration
+Add the flake as an input, import its Home Manager module, and enable the service:
+```nix
+{
+  imports = [ discord-fetch.homeModules.default ];
+
+  services.discord-fetch = {
+    enable = true;
+    settings = {
+      app_id = 123456789012345678;
+      large_image = "nixos";
+      shell_override = "zsh";
+      os_override = "NixOS 26.05";
+    };
+  };
+}
+```
+
 ###  How to get App ID and upload Logos
 1. Go to the [Discord Developer Portal](https://discord.com/developers/applications) and click **New Application**. The name you choose will be displayed as `Playing to <Name>`.
 2. Copy the **Application ID** (Client ID) from the *General Information* tab and paste it into your `config.toml`.
@@ -77,6 +95,24 @@ nix profile install .
 
 # Или запустить без установки
 nix run .
+```
+
+#### Декларативная настройка через Home Manager
+Добавь flake как input, подключи Home Manager-модуль и включи сервис:
+```nix
+{
+  imports = [ discord-fetch.homeModules.default ];
+
+  services.discord-fetch = {
+    enable = true;
+    settings = {
+      app_id = 123456789012345678;
+      large_image = "nixos";
+      shell_override = "zsh";
+      os_override = "NixOS 26.05";
+    };
+  };
+}
 ```
 
 ###  Как получить App ID и загрузить логотипы
